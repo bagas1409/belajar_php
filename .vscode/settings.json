@@ -1,0 +1,9 @@
+{
+  "editor.formatOnSave": true,
+  "tailwindCSS.includeLanguages": {
+    "php": "html"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  }
+}
