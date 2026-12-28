@@ -4,7 +4,9 @@
 require __DIR__ . '/koneksi.php';
 $mahasiswa = query("SELECT * FROM mahasiswa");
 
-
+if (isset($_POST["cari"])) {
+    $mahasiswa = cari($_POST["keyword"]);
+}
 ?>
 
 
@@ -22,11 +24,22 @@ $mahasiswa = query("SELECT * FROM mahasiswa");
 
 <body class="bg-slate-100 min-h-screen p-8">
     <div class="max-w-5xl mx-auto bg-white rounded-xl shadow border border-slate-200 overflow-hidden">
+        <div class="flex flex-row justify-between">
+            <div class="p-2 items-center py-3">
+                <a href="tambah.php"
+                    class="rounded-lg  text-[#EEEEEE] font-bold cursor-pointer capitalize py-2 px-4 bg-[#FF5722]">Tambah
+                    data</a>
+            </div>
 
-        <div class="p-2 items-center py-3">
-            <a href="tambah.php"
-                class="rounded-lg  text-[#EEEEEE] font-bold cursor-pointer capitalize py-2 px-4 bg-[#FF5722]">Tambah
-                data</a>
+            <div class="p-2 items-center py-3">
+                <form action="" method="post">
+                    <input type="text" name="keyword" placeholder="masukan disini"
+                        class="border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    <button
+                        class="bg-[#FF5722] px-3 justify-center items-center rounded-lg font-medium capitalize py-2 text-white"
+                        type="submit" name="cari">cari</button>
+                </form>
+            </div>
         </div>
         <!-- Tabel Sederhana -->
         <table class="w-full text-left border-collapse">

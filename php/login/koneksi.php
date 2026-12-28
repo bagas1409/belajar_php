@@ -68,3 +68,13 @@ function ubah($data)
     }
     return pg_affected_rows($result);
 }
+
+
+function cari($keyword)
+{
+    $query = "SELECT * FROM mahasiswa 
+                WHERE 
+                nama  ILIKE  '%$keyword%' OR npm ILIKE '%$keyword%' OR prodi ILIKE'%$keyword%' 
+                ";
+    return query($query);
+}
